@@ -412,8 +412,9 @@ until(lambda: w.engine.back_seconds > 9, "back"); wait(120); assert w.b_back.tex
 kept = w.engine.back_seconds; w.b_back.click(); assert not w.engine.back_on and w.engine.back_seconds >= kept and w.b_take.isEnabled()   # off, and nothing is lost
 w._seek_click(2.0); w.b_take.click(); assert len(p.tracks) == n + 1 and not w.b_take.isEnabled(); w.undo(); assert len(p.tracks) == n
 w.b_back.click(); assert w.engine.back_on; until(lambda: w.engine.back_seconds > 9, "back")
-w._seek_click(2.0); w.b_take.click()
-assert len(p.tracks) == n + 1 and p.tracks[-1].offset == 2.0 and p.track_end(p.tracks[-1]) > 8 and w.engine.back_seconds < 3
+w._seek_click(2.0); t0 = time.time(); w.b_take.click()
+left = w.engine.back_seconds; assert left < (time.time() - t0) * SPEED + 1, left                      # started again from nothing
+assert len(p.tracks) == n + 1 and p.tracks[-1].offset == 2.0 and p.track_end(p.tracks[-1]) > 8
 w.b_rec.click(); assert w.engine.state == "record" and not w.engine.back_on; wait(150); w.b_rec.click()
 assert w.engine.back_on; w.undo(); w.undo(); assert len(p.tracks) == n
 w.toggle_play(); wait(50); assert w.engine.back_on and w.engine.state == "play"; w.stop()
