@@ -157,7 +157,7 @@ print("compare and check with saved report OK")
 # ---- audio window ----
 dlg = dialogs.AudioDialog(w, w.engine, w.cfg)
 assert dlg.device.currentText() == "Studio: USB Audio" and w.engine.state == "listen"
-wait(200); assert max(dlg.meter.db) > -40
+until(lambda: max(dlg.meter.db) > -40, "level in the audio window")
 dlg.accept()
 assert w.engine.state == "idle" and w.cfg["device"] == "Studio: USB Audio"
 fail_open[0] = 1; w.toggle_play(); assert w.engine.state == "play" and not warnings   # retried

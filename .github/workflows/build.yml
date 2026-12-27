@@ -10,14 +10,14 @@ on:
       what:
         description: Mac minutes are the expensive ones in a private repository
         type: choice
-        options: [mac, all]
+        options: [mac, tests, all]
         default: mac
 permissions:
   contents: read
 
 jobs:
   test:
-    if: github.event_name != 'workflow_dispatch' || inputs.what == 'all'
+    if: github.event_name != 'workflow_dispatch' || inputs.what != 'mac'
     strategy:
       fail-fast: false
       matrix:
@@ -33,15 +33,16 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libportaudio2 libsndfile1 libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1
+        run: sudo apt-get update && sudo apt-get install -y libportaudio2 libsndfile1 libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1 fonts-ubuntu
       - run: pip install -r requirements.txt
       - run: python lang/update.py
       - shell: bash
-        run: cd tests && for t in test_*.py; do echo "== $t"; python "$t" || exit 1; done
+        run: cd tests && bad=""; for t in test_*.py; do echo "== $t"; python "$t" || bad="$bad $t"; done; echo "failed:${bad:- none}"; [ -z "$bad" ]
 
   # The only Mac this program meets for now: makes the .app, starts it and keeps a picture of the screen and the log.
   # It shows that the program opens, not how it sounds; the runner has no audio card.
   mac:
+    if: github.event_name != 'workflow_dispatch' || inputs.what != 'tests'
     runs-on: macos-latest          # Apple silicon
     continue-on-error: true
     steps:

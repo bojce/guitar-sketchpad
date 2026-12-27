@@ -5,6 +5,8 @@ import os, shutil, sys, tempfile, threading, time, types
 from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+if sys.platform == "win32":               # without a screen Qt does not find the fonts of Windows by itself
+    os.environ.setdefault("QT_QPA_FONTDIR", os.path.join(os.environ["WINDIR"], "Fonts"))
 tmp = Path(tempfile.mkdtemp())
 os.environ["SKETCHPAD_CONFIG_DIR"] = str(tmp / "settings")
 import numpy as np
@@ -86,7 +88,7 @@ sd.query_hostapis = lambda i=None: {"name": "Windows WASAPI", "default_input_dev
 sys.modules["sounddevice"] = sd
 
 from PySide6.QtCore import QEvent, QEventLoop, QPoint, QPointF, Qt, QTimer
-from PySide6.QtGui import QMouseEvent, QWheelEvent
+from PySide6.QtGui import QFont, QFontDatabase, QMouseEvent, QWheelEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QInputDialog, QMenu, QMessageBox
 from sketchpad import config, drums
@@ -118,6 +120,10 @@ def until(cond, what, ms=15000):
 
 
 app = QApplication([])
+for family in ("Ubuntu", "Segoe UI"):      # the font of the desktop: some tests measure the width of the window
+    if sys.platform != "darwin" and family in QFontDatabase.families():
+        app.setFont(QFont(family))
+        break
 app.setStyleSheet(theme.stylesheet())
 cfg = config.load()
 cfg.update(jams_dir=str(tmp / "Jams"), device="Studio")
