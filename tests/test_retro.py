@@ -59,4 +59,6 @@ for lang, end in (("en", "en"), ("sr-Cyrl", "sr"), ("sr-Latn", "sr")):          
     assert all(b.width() >= b.sizeHint().width() for b in d.boxes.values()), lang    # nothing is cut off
     d.close()
 i18n.set_language("en"); h = help_.HelpDialog(u); h.show(); assert h.pdf.isVisible(); h.close()
-print("retro OK", flush=True); os._exit(0)
+for x in app.topLevelWidgets():           # stops the sound of every window: Windows can crash on leaving while it runs
+    x.close()
+wait(100); print("retro OK", flush=True); os._exit(0)

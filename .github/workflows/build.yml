@@ -37,7 +37,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python lang/update.py
       - shell: bash
-        run: cd tests && bad=""; for t in test_*.py; do echo "== $t"; python "$t" || bad="$bad $t"; done; echo "failed:${bad:- none}"; [ -z "$bad" ]
+        run: cd tests && bad=""; for t in test_*.py; do echo "== $t"; python "$t" || bad="$bad $t($?)"; done; echo "failed:${bad:- none}"; [ -z "$bad" ]
 
   # The only Mac this program meets for now: makes the .app, starts it and keeps a picture of the screen and the log.
   # It shows that the program opens, not how it sounds; the runner has no audio card.
