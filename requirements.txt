@@ -1,0 +1,7 @@
+numpy
+scipy
+sounddevice
+soundfile>=0.13   # MP3 and FLAC export; optional: the built-in WAV code handles 16/24/32-bit PCM without it
+pyloudnorm  # optional: LUFS in 'compare' (falls back to RMS without it)
+PySide6-Essentials>=6.10  # the window (Qt)
+matplotlib  # optional: the PNG chart of 'compare --save'

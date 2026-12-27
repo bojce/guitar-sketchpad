@@ -1,0 +1,104 @@
+# Tests on every change. A tag such as v1.0.0 also makes the packages and a DRAFT release; a person publishes it.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:                  # by hand, from the Actions page: also keeps the .dmg for a few days
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+        python: ["3.13"]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ startsWith(matrix.os, 'macos') }}      # experimental: tells, but does not stop the others
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libportaudio2 libsndfile1 libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1
+      - run: pip install -r requirements.txt
+      - run: python lang/update.py
+      - shell: bash
+        run: cd tests && for t in test_*.py; do echo "== $t"; python "$t" || exit 1; done
+
+  # The only Mac this program meets for now: makes the .app, starts it and keeps a picture of the screen and the log.
+  # It shows that the program opens, not how it sounds; the runner has no audio card.
+  mac:
+    runs-on: macos-latest          # Apple silicon
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pillow
+      - run: python packaging/build.py mac-arm full
+      - name: Install it as people do, and start it
+        run: |
+          mkdir -p look "$HOME/Library/Application Support/Guitar SketchPad"
+          hdiutil attach dist/*.dmg -mountpoint /tmp/disk
+          ls -la /tmp/disk
+          cp -R "/tmp/disk/Guitar SketchPad.app" /Applications/
+          hdiutil detach /tmp/disk
+          codesign --verify --strict "/Applications/Guitar SketchPad.app"
+          "/Applications/Guitar SketchPad.app/Contents/MacOS/Guitar SketchPad" --version
+          open -a "/Applications/Guitar SketchPad.app"
+          sleep 30
+          screencapture -x look/screen.png || true
+          cp "$HOME/Library/Application Support/Guitar SketchPad/last-run.log" look/ || true
+          cat look/last-run.log || true
+          pgrep -fl "Guitar SketchPad.app/Contents/MacOS"      # still running, so it has opened
+          pkill -f "Guitar SketchPad.app/Contents/MacOS"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-look
+          path: look
+          retention-days: 7
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-dmg
+          path: dist/*.dmg
+          retention-days: 3
+
+  packages:
+    needs: [test, mac]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04          # an older system, so that the Linux package runs on more of them
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 nsis libasound2-dev libxcb-cursor0
+      - run: pip install pillow
+      - run: packaging/linux-libs.sh build/linux-libs
+      - run: |
+          for size in full small cli; do
+            python packaging/build.py linux $size --libs build/linux-libs
+          done
+          python packaging/build.py windows full
+      - uses: actions/download-artifact@v4
+        continue-on-error: true         # without a working .dmg the draft has the other packages
+        with:
+          name: mac-dmg
+          path: dist
+      - run: |
+          cd dist && sha256sum * > SHA256SUMS
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --title "Guitar SketchPad $GITHUB_REF_NAME" --notes-file CHANGELOG.md

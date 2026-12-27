@@ -1,0 +1,14 @@
+Guitar SketchPad for macOS, EXPERIMENTAL
+macOS 14 or newer, Apple silicon (M1 or newer)
+
+1. Drag Guitar SketchPad onto Applications.
+2. Open it from Applications. macOS says it cannot check the app: choose Done.
+   (The program is not signed with a paid Apple certificate.)
+3. System Settings > Privacy & Security, scroll down to Security, Open Anyway,
+   and your password. This is needed only once.
+4. Allow the microphone when macOS asks: that is how it calls every sound input,
+   your sound card too.
+
+Nobody has tried this version with a real sound card yet. If you do, please tell
+us how it went, also when everything works. What to write is in the README, under
+"macOS: help wanted".
