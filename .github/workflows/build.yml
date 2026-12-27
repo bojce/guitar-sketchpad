@@ -6,11 +6,18 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:                  # by hand, from the Actions page: also keeps the .dmg for a few days
+    inputs:
+      what:
+        description: Mac minutes are the expensive ones in a private repository
+        type: choice
+        options: [mac, all]
+        default: mac
 permissions:
   contents: read
 
 jobs:
   test:
+    if: github.event_name != 'workflow_dispatch' || inputs.what == 'all'
     strategy:
       fail-fast: false
       matrix:
