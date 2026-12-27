@@ -1,16 +1,16 @@
-# Tests on every change. A tag such as v1.0.0 also makes the packages and a DRAFT release; a person publishes it.
+# Tests on every change. Run by hand with "release" it also makes the packages and a DRAFT release; a person publishes it, and
+# only then GitHub makes the tag. The tag itself starts nothing.
 name: build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
   workflow_dispatch:                  # by hand, from the Actions page: also keeps the .dmg for a few days
     inputs:
       what:
         description: Mac minutes are the expensive ones in a private repository
         type: choice
-        options: [mac, tests, all]
+        options: [mac, tests, all, release]
         default: mac
 permissions:
   contents: read
@@ -77,7 +77,7 @@ jobs:
           name: mac-look
           path: look
           retention-days: 7
-      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+      - if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: mac-dmg
@@ -86,7 +86,7 @@ jobs:
 
   packages:
     needs: [test, mac]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch' && inputs.what == 'release'
     runs-on: ubuntu-22.04          # an older system, so that the Linux package runs on more of them
     permissions:
       contents: write
@@ -112,4 +112,6 @@ jobs:
           cd dist && sha256sum * > SHA256SUMS
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --title "Guitar SketchPad $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+        run: |
+          v=v$(python -c "import sketchpad; print(sketchpad.__version__)")
+          gh release create "$v" dist/* --draft --target "$GITHUB_SHA" --title "Guitar SketchPad $v" --notes-file CHANGELOG.md
