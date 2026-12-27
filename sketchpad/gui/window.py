@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import math
 import statistics
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -2428,7 +2429,8 @@ class Window(QMainWindow):
     def showEvent(self, e) -> None:
         super().showEvent(e)
         if self.cfg["always_back"] and not self.engine.back_on:
-            QTimer.singleShot(0, self, lambda: self._back_restart(quiet=True))
+            # macOS asks about the microphone here and the program waits for the answer: first let the window be drawn
+            QTimer.singleShot(1000 if sys.platform == "darwin" else 0, self, lambda: self._back_restart(quiet=True))
         if self.cfg["ai"] and not self.link.on:
             QTimer.singleShot(0, self, self._start_link)
         if self.cfg["voice"] and not self.voice.on:
