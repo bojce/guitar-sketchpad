@@ -63,7 +63,6 @@ jobs:
           open -a "/Applications/Guitar SketchPad.app"
           sleep 30
           screencapture -x look/1-question.png || true          # macOS asks about the microphone
-          sample "Guitar SketchPad" 1 -file look/sample.txt > /dev/null || true
           osascript -e 'tell application "System Events" to click button "Allow" of window 1 of process "UserNotificationCenter"' || true
           sleep 10
           screencapture -x look/2-window.png || true
