@@ -181,5 +181,5 @@ w._seek_click(3); w.obey("bookmark"); assert len(p.markers) == 1; w._save_now();
 w.obey("from the start"); assert w.tl.cursor == 0; w.obey("record"); assert w.engine.state == "record"; w.obey("record"); assert w.engine.state == "record"; wait(150); w.obey("stop"); assert w.engine.state == "idle"
 d = voice_control.VoiceDialog(w, w.voice, w.cfg); d.on.click(); assert w.voice.on and w.cfg["voice"]; wait(100); w.voice.heard.emit("loop"); assert "loop" in d.said.text(); d.accept()
 w._show_voice(); assert w.b_voice.isVisible(); engine.refresh(); wait(50); assert w.voice.on; w.voice.stop(); w.cfg["voice"] = False; w._show_voice(); print("voice OK")
-assert w.minimumSizeHint().width() <= 1280, w.minimumSizeHint().width()
+assert w.minimumSizeHint().width() <= NARROW, w.minimumSizeHint().width()
 w.close(); shutil.rmtree(tmp, ignore_errors=True); print("\nALL OK"); sys.stdout.flush(); os._exit(0)

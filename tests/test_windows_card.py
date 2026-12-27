@@ -23,8 +23,9 @@ def query(device=None, kind=None):
 
 
 sd.query_devices, sd.query_hostapis = query, lambda i=None: APIS[i] if i is not None else tuple(APIS)
+real, sys.platform = sys.platform, "linux"
 assert engine.refused_cards() == []                                # not on Windows
-real, sys.platform = sys.platform, "win32"
+sys.platform = "win32"
 try:
     assert engine.refused_cards() == ["Microphone (2- Nanocore)"] and "Nanocore" in engine.refused_text() and all(x in engine.refused_text() for x in ("48000", "44100"))
     err, sys.stderr = sys.stderr, io.StringIO()

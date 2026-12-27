@@ -7,7 +7,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 if sys.platform == "win32":               # without a screen Qt does not find the fonts of Windows by itself
     os.environ.setdefault("QT_QPA_FONTDIR", os.path.join(os.environ["WINDIR"], "Fonts"))
-tmp = Path(tempfile.mkdtemp())
+tmp = Path(tempfile.mkdtemp()).resolve()  # the program resolves its paths: /var on macOS and RUNNER~1 on Windows have a longer name
+NARROW = 1440 if sys.platform == "darwin" else 1280           # the narrowest screen; Macs with Apple silicon begin at 1440
 os.environ["SKETCHPAD_CONFIG_DIR"] = str(tmp / "settings")
 import numpy as np
 from make_test_audio import riff

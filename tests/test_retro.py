@@ -9,7 +9,7 @@ theme.use("retro"); theme.dress(app)
 v = window.Window(); v.show(); v._ensure_on_disk()
 v.project.add_audio(np.tile(SOURCE[:, :1], (6, 1)).astype("f4"), "Riff", role="guitar"); v._show_project()
 click = lambda b: (QTest.mouseClick(b, Qt.MouseButton.LeftButton), app.processEvents())
-assert v.minimumSizeHint().width() <= 1280, v.minimumSizeHint().width()
+assert v.minimumSizeHint().width() <= NARROW, v.minimumSizeHint().width()
 
 click(v.b_play); assert v.engine.state == "play" and v.b_play.held and not v.b_rec.held
 click(v.b_stop); assert v.engine.state == "idle" and not v.b_play.held

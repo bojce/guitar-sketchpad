@@ -38,7 +38,7 @@ OutputStream = FakeStream
 def query_devices(device=None, kind=None):
     return {"max_output_channels": 2, "max_input_channels": 2}
 sd = types.ModuleType("sounddevice"); sd.Stream = Stream; sd.OutputStream = OutputStream
-sd.query_devices = query_devices; sd.CallbackStop = CallbackStop
+sd.query_devices = query_devices; sd.query_hostapis = lambda: (); sd.CallbackStop = CallbackStop
 sys.modules["sounddevice"] = sd
 
 import builtins

@@ -20,7 +20,7 @@ for name in ("light", "retro", "retro-light", "system", "dark"):
     theme.use(name); theme.dress(app)
     v = window.Window(); v.show(); v.open_jam(p.path); wait(30)
     assert bool(v.findChildren(Knob)) == bool(theme.DESK) == bool(v.vu), name
-    assert v.minimumSizeHint().width() <= 1280, (name, v.minimumSizeHint().width())
+    assert v.minimumSizeHint().width() <= NARROW, (name, v.minimumSizeHint().width())
     if theme.DESK:
         k = v.findChildren(Knob)[0]; before = v.project.tracks[0].gain_db; k.setValue(k.value() - 100); wait(20); assert v.project.tracks[0].gain_db != before
     v.close()
