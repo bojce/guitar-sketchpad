@@ -1,0 +1,33 @@
+# The website, https://bojce.github.io/guitar-sketchpad/ (see site/build.py)
+name: site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "docs/STORY*.md", "docs/*.pdf", ".github/workflows/site.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.put.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 site/build.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+      - id: put
+        uses: actions/deploy-pages@v5

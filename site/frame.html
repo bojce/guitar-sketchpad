@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+{{alternates}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{og}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e2561b">
+<link rel="icon" href="{{root}}assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{root}}assets/icon-180.png">
+<link rel="stylesheet" href="{{root}}assets/style.css">
+</head>
+<body id="top">
+<header class="top band">
+<a class="brand" href="{{home}}"><img src="{{root}}assets/icon-180.png" alt="" width="44" height="44">Guitar SketchPad</a>
+<nav class="langs" aria-label="{{nav_language}}">{{languages}}</nav>
+</header>
+{{body}}
+<footer class="band">
+<nav>
+<a href="{{home}}story/">{{foot_story}}</a>
+<a href="{{manual}}">{{foot_manual}}</a>
+<a href="{{repo}}">{{foot_source}}</a>
+<a href="{{repo}}/issues/new?template=report.md">{{foot_report}}</a>
+<a href="{{repo}}/blob/main/CONTRIBUTING.md">{{foot_help}}</a>
+</nav>
+<p>{{foot_licence}}</p>
+</footer>
+<a class="up" href="#top" aria-label="{{to_top}}" title="{{to_top}}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 14l7-7 7 7M12 7v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script>
+{
+  const up = document.querySelector(".up"), look = () => up.classList.toggle("off", scrollY < innerHeight * .8);
+  addEventListener("scroll", look, {passive: true}), addEventListener("resize", look), look();
+}
+</script>
+</body>
+</html>

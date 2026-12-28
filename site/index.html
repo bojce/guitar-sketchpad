@@ -1,0 +1,66 @@
+<main>
+<section class="hero band">
+<div class="words">
+<h1>{{h1}}</h1>
+<p>{{lead}}</p>
+<p class="go"><a class="button" id="get" href="#download" data-win="{{file_win}}" data-linux="{{file_full}}" data-win-text="{{get_win}}" data-linux-text="{{get_linux}}">{{get}}</a>
+<a class="other" href="#download">{{all_files}}</a></p>
+</div>
+<img class="shot" src="{{root}}assets/{{window}}.webp" srcset="{{root}}assets/{{window}}-small.webp 1000w, {{root}}assets/{{window}}.webp 2000w" sizes="(max-width: 1300px) 92vw, 1200px" width="2000" height="1174" alt="{{shot_alt}}">
+</section>
+
+<section class="jam band">
+<h2>{{jam_title}}</h2>
+<ol>
+<li class="guitar"><div><h3>{{l1}}</h3><p>{{l1_text}}</p></div><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{wave_guitar1}}"/></svg></li>
+<li class="drums"><div><h3>{{l2}}</h3><p>{{l2_text}}</p></div><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{wave_drums}}"/></svg></li>
+<li class="guitar"><div><h3>{{l3}}</h3><p>{{l3_text}}</p></div><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{wave_guitar2}}"/></svg></li>
+<li class="bass"><div><h3>{{l4}}</h3><p>{{l4_text}}</p></div><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{wave_bass}}"/></svg></li>
+</ol>
+</section>
+
+<section class="minute band">
+<div class="counter" aria-hidden="true"><b>0</b><b>6</b><b>0</b></div>
+<div><h2>{{minute_title}}</h2><p>{{minute_text}}</p></div>
+</section>
+
+<section class="more band">
+<h2>{{more_title}}</h2>
+<dl>
+<div><dt>{{m1}}</dt><dd>{{m1_text}}</dd></div>
+<div><dt>{{m2}}</dt><dd>{{m2_text}}</dd></div>
+<div><dt>{{m3}}</dt><dd>{{m3_text}}</dd></div>
+<div><dt>{{m4}}</dt><dd>{{m4_text}}</dd></div>
+<div><dt>{{m5}}</dt><dd>{{m5_text}}</dd></div>
+<div><dt>{{m6}}</dt><dd>{{m6_text}}</dd></div>
+</dl>
+<div class="looks">
+<figure><img loading="lazy" src="{{root}}assets/look-black-{{lang}}.webp" width="1100" height="646" alt=""><figcaption>{{look0}}</figcaption></figure>
+<figure><img loading="lazy" src="{{root}}assets/look-silver-{{lang}}.webp" width="1100" height="646" alt=""><figcaption>{{look1}}</figcaption></figure>
+<figure><img loading="lazy" src="{{root}}assets/look-dark-{{lang}}.webp" width="1100" height="646" alt=""><figcaption>{{look2}}</figcaption></figure>
+<figure><img loading="lazy" src="{{root}}assets/look-light-{{lang}}.webp" width="1100" height="646" alt=""><figcaption>{{look3}}</figcaption></figure>
+</div>
+</section>
+
+<section class="why band">
+<blockquote><p>{{quote}}</p><footer>{{quote_by}}</footer></blockquote>
+<p><a href="{{home}}story/">{{quote_link}}</a></p>
+</section>
+
+<section class="download band" id="download">
+<h2>{{down_title}}</h2>
+<ul>
+<li><a href="{{file_win}}"><b>Windows</b><i>87 MB</i><span>{{d_win}}</span></a><p>{{d_win_text}}</p></li>
+<li><a href="{{file_full}}"><b>Linux</b><i>126 MB</i><span>{{d_full}}</span></a><p>{{d_full_text}} <a href="{{file_small}}">{{d_small}}</a> (44 MB) {{d_small_text}} <a href="{{file_cli}}">{{d_cli}}</a> (1 MB).</p></li>
+<li><a href="{{file_mac}}"><b>macOS</b><i>111 MB</i><span>{{d_mac}}</span></a><p>{{d_mac_text}} <a href="{{repo}}/issues/new?template=macos.md">{{d_mac_link}}</a></p></li>
+</ul>
+<p class="note">{{down_note}} <a href="{{repo}}/releases">{{down_releases}}</a></p>
+</section>
+</main>
+<script>
+{
+  const a = document.getElementById("get"), ua = navigator.userAgent;
+  const os = /Windows/.test(ua) ? "win" : /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "";
+  if (os) { a.href = a.dataset[os]; a.textContent = a.dataset[os + "Text"]; }
+}
+</script>
